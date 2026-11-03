@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSP Empty Style preprod - Lucas Abreu</title>
+
+<!--
+  EMPTY STYLE ATTRIBUTE TEST PAGE (CCT-684) - strict nonce-only CSP, banner from preprod.
+  Same policy as csp-strict.html, but with the Premium cbid seeded with <br style=""> in its banner texts (Admin, source/HTML mode).
+  Expected (control, before release): the empty style attributes ARE rendered and style-src violations appear.
+
+  1. The <meta> CSP MUST stay the first thing in <head>: it only protects what comes after it.
+  2. GitHub Pages cannot send HTTP headers, so the policy is a <meta> and the nonce is a FIXED
+     value below. A real site would generate a new nonce per request. That is fine for
+     testing banner behaviour, NOT a security example.
+  3. To change the nonce, edit it in the 3 places below (meta style-src, meta script-src, Cookiebot tag).
+  4. Do NOT add inline <script>, inline style="" attributes or onclick="" handlers to this page:
+     they would be blocked and show up as violations that are not the banner's fault.
+  5. connect-src / frame-src / img-src allow the Cookiebot domains. If a request to a
+     new domain is blocked, the checker shows it with the blocked URL; add it here only if it is
+     legitimately part of the banner.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'nonce-labNonce2026'; style-src 'self' 'nonce-labNonce2026'; connect-src 'self' https://*.cookiebot.dev https://*.cookiebot.com; img-src 'self' data: https:; font-src 'self' data: https:; frame-src https:; base-uri 'self'; form-action 'self'">
+
+<!-- Listeners first, so violations fired while the banner loads are captured -->
+<script src="event-log.js?v=20261014a"></script>
+<script src="lab-ui.js?v=20261014a"></script>
+<script src="csp-checker.js?v=20261014a"></script>
+<script src="empty-style-panel.js?v=20261103a"></script>
+
+<!-- Banner script. The nonce attribute is how the banner learns the page nonce (check EUD-6151 if elements come out without it). -->
+<script id="Cookiebot" nonce="labNonce2026" src="https://preprod-consent-cookiebot-com.cookiebot.dev/uc.js" data-cbid="b6cccea1-1f09-49ef-a409-1b42962cec18" type="text/javascript"></script>
+
+<link rel="stylesheet" href="style.css?v=20261014a">
+</head>
+<body class="page-csp">
+
+<header>
+  <h1>Lucas Abreu <span class="banner-tag">CSP empty style · preprod</span></h1>
+  <p class="account">Policy: <strong>nonce-only, no unsafe-inline</strong></p>
+</header>
+
+<nav aria-label="Banner pages">
+  <a class="tab-premium" href="index.html">Premium</a>
+  <a class="tab-trial" href="trial.html">Trial</a>
+  <a class="tab-freemium" href="freemium.html">Freemium</a>
+  <a class="tab-tcf" href="tcf.html">TCF</a>
+  <a class="tab-csp" href="csp-strict.html">CSP strict</a>
+  <a class="tab-csp" href="csp-none.html">CSP none</a>
+  <a class="tab-csp" href="csp-empty-style.html">CSP empty style (dev)</a>
+  <a class="tab-csp" href="csp-empty-style-preprod.html" aria-current="page">CSP empty style (preprod)</a>
+</nav>
+
+<main>
+  <p>Strict, nonce-only CSP with the <strong>preprod</strong> banner script (cbid <code>b6cccea1-1f09-49ef-a409-1b42962cec18</code>). Expected (control, before release): the empty style attributes ARE rendered and style-src violations appear. Compare with the <a href="csp-empty-style.html">dev page</a>.</p>
+
+  <details class="collapsible" open>
+    <summary><span data-tip="Empty style attributes (style=&quot;&quot;) in the banner texts and in the rendered banner, and style-src violations. CCT-684.">Empty Style Check</span> <span class="hint">raw texts vs rendered banner + style-src violations</span></summary>
+    <div class="card" id="empty-style-check"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="What the banner actually wrote: cookies and the TCF consent string. Use it to verify the stored result after answering.">Storage &amp; Strings Inspector</span> <span class="hint">cookies, localStorage, TC/GACM/USP/GPP strings, GPC</span></summary>
+    <div class="card" id="inspector"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="One button per Cookiebot API call, so you do not type them in the DevTools console. Every call is logged with its result.">API Panel</span> <span class="hint">Cookiebot calls with a result log</span></summary>
+    <div class="card" id="api-panel"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="Accessibility and layout checks of the banner only (not this page): axe rules, focus order, text spacing, zoom, 320px reflow.">Accessibility &amp; Layout</span> <span class="hint">axe, focus tracker, text spacing, zoom, 320px reflow</span></summary>
+    <div class="card" id="a11y-panel"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="The Data subject request (DSR) link in the banner: what the script received, whether the link and its container are in the DOM, and any [#PLACEHOLDER#] left unreplaced.">DSR Link &amp; Placeholders</span> <span class="hint">DSR settings, link in the DOM, leftover tokens</span></summary>
+    <div class="card" id="dsr-panel"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="In which conditions this test runs: browser, bot hints, privacy signals and what Cookiebot reports.">Test Context</span> <span class="hint">browser, bot hints, GPC, regulation / country, page</span></summary>
+    <div class="card" id="test-context"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="Every Cookiebot event with its time and the consent state, kept across reloads. Export it as JSON for Xray.">Event Log</span> <span class="hint">every Cookiebot event + JSON export for Xray</span></summary>
+    <div class="card" id="event-log"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="CSP violations of this page, and whether every script / style created by the banner carries the page nonce.">CSP Checker</span> <span class="hint">violations + nonce audit</span></summary>
+    <div class="card" id="csp-checker"></div>
+  </details>
+
+  <details class="collapsible">
+    <summary><span data-tip="What every technical term used in this lab means. Terms with a dotted underline also explain themselves on hover, focus or tap.">Glossary</span> <span class="hint">what the terms in this lab mean</span></summary>
+    <div class="card" id="glossary"></div>
+  </details>
+</main>
+
+<footer>
+  &copy; 2026 Lucas Abreu · GitHub Test Lab · Built for CMP &amp; consent experimentation
+</footer>
+
+<script src="inspector.js?v=20261014a"></script>
+<script src="api-panel.js?v=20261014a"></script>
+<script src="a11y-panel.js?v=20261014a"></script>
+<script src="dsr-panel.js?v=20261014b"></script>
+<script src="context-panel.js?v=20261014a"></script>
+<script src="events-panel.js?v=20261014a"></script>
+<script src="glossary.js?v=20261014a"></script>
+</body>
+</html>
