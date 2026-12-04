@@ -28,6 +28,20 @@
     return value === null ? '(not set)' : value;
   }
 
+  // offsetParent is null for position: fixed, so it can't be used for the banner
+  function isVisible (el) {
+    if (!el || !el.isConnected) {
+      return false;
+    }
+    var style = getComputedStyle(el);
+    return el.getClientRects().length > 0 && style.display !== 'none' && style.visibility !== 'hidden' &&
+      style.opacity !== '0';
+  }
+
+  function escape (value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+
   function rows () {
     var banner = document.getElementById('CybotCookiebotDialog');
     var modal = document.getElementById(MODAL_ID);
@@ -37,7 +51,7 @@
       ['showModal() supported', typeof probe.showModal === 'function' ? 'yes' : 'NO (fallback expected)'],
       ['#' + MODAL_ID, modal ? 'present, open=' + !!modal.open : 'not present'],
       ['<dialog> aria-labelledby', modal ? attr(modal, 'aria-labelledby') : '(no dialog)'],
-      ['Banner visible', banner && banner.offsetParent !== null ? 'yes' : 'no'],
+      ['Banner visible', isVisible(banner) ? 'yes' : 'no'],
       ['Banner role', attr(banner, 'role')],
       ['Banner aria-modal', attr(banner, 'aria-modal')],
       ['Banner aria-labelledby', attr(banner, 'aria-labelledby')],
@@ -55,8 +69,7 @@
     var html = '';
     var data = rows();
     for (var i = 0; i < data.length; i++) {
-      html += '<tr><th scope="row">' + data[i][0] + '</th><td>' +
-        String(data[i][1]).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</td></tr>';
+      html += '<tr><th scope="row">' + escape(data[i][0]) + '</th><td>' + escape(data[i][1]) + '</td></tr>';
     }
     table.innerHTML = html;
   }
