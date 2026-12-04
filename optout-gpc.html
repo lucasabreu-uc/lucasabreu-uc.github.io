@@ -63,7 +63,8 @@
 
   function render() {
     var body = document.getElementById('optout-status');
-    var cc = window.Cookiebot;
+    // cc.js sets the banner settings (responseMode) on window.CookieConsent, not on window.Cookiebot.
+    var cc = window.CookieConsent;
     var consent = cc && cc.consent ? cc.consent : {};
     body.textContent = '';
     body.appendChild(row('GPC signal (navigator.globalPrivacyControl)', String(navigator.globalPrivacyControl === true)));
