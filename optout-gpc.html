@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opt-out + GPC scroll - Lucas Abreu</title>
+
+<!--
+  CCT-1500: implied consent on scroll for an Opt-out banner (Admin: Implied Consent + "Decline only",
+  Page scroll ON, Page refresh OFF) in the QA account, domain group "CCT-1500 opt-out (manual tests)".
+  With GPC on, scrolling 150 px or more must store necessary-only implied consent, close the banner and
+  log no "that is not defined" error. Without GPC it stores full implied consent.
+  The page is tall on purpose so it can be scrolled.
+-->
+
+<script id="Cookiebot" src="https://dev-consent-cookiebot-com.cookiebot.dev/uc.js" data-cbid="6fba701f-3e04-4e62-8413-168e556b5450" type="text/javascript"></script>
+
+<link rel="stylesheet" href="style.css?v=20261014a">
+<style>
+  .spacer { height: 3000px; border-left: 4px dashed #ccc; margin: 16px 0; padding-left: 12px; color: #666; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Opt-out banner: implied consent on scroll</h1>
+  <p class="account">Banner type: <strong>Decline only (optout)</strong> · Implied consent on scroll · QA account</p>
+</header>
+
+<main>
+  <h2>Consent status</h2>
+  <p>
+    <button id="refresh-button" type="button">Refresh status</button>
+    <button id="clear-button" type="button">Clear consent and reload</button>
+  </p>
+  <table class="card">
+    <tbody id="optout-status"></tbody>
+  </table>
+
+  <div class="spacer">Scroll down: implied consent is given after 150 px.</div>
+  <p id="page-end">End of the page.</p>
+</main>
+
+<script>
+(function () {
+  function row(label, value) {
+    var tr = document.createElement('tr');
+    var th = document.createElement('th');
+    var td = document.createElement('td');
+    th.textContent = label;
+    td.textContent = value;
+    tr.appendChild(th);
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function isShown(id) {
+    var el = document.getElementById(id);
+    if (!el) return 'no';
+    var rect = el.getBoundingClientRect();
+    return (getComputedStyle(el).display !== 'none' && rect.width > 0 && rect.height > 0) ? 'yes' : 'no';
+  }
+
+  function render() {
+    var body = document.getElementById('optout-status');
+    var cc = window.Cookiebot;
+    var consent = cc && cc.consent ? cc.consent : {};
+    body.textContent = '';
+    body.appendChild(row('GPC signal (navigator.globalPrivacyControl)', String(navigator.globalPrivacyControl === true)));
+    body.appendChild(row('Banner type (responseMode)', cc ? String(cc.responseMode) : 'not loaded'));
+    body.appendChild(row('Has response', cc ? String(cc.hasResponse) : 'not loaded'));
+    body.appendChild(row('Consent', 'necessary=' + consent.necessary + ', preferences=' + consent.preferences +
+      ', statistics=' + consent.statistics + ', marketing=' + consent.marketing));
+    body.appendChild(row('Consent method', String(consent.method)));
+    body.appendChild(row('Banner visible', isShown('CybotCookiebotDialog')));
+    body.appendChild(row('GPC toast visible', isShown('CybotCookiebotGpcToast')));
+  }
+
+  document.getElementById('refresh-button').addEventListener('click', render);
+  document.getElementById('clear-button').addEventListener('click', function () {
+    document.cookie = 'CookieConsent=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    location.reload();
+  });
+  ['CookiebotOnLoad', 'CookiebotOnConsentReady', 'CookiebotOnDialogDisplay'].forEach(function (name) {
+    window.addEventListener(name, function () { setTimeout(render, 300); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
