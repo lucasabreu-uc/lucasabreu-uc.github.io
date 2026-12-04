@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal semantics: overlay - Lucas Abreu</title>
+
+<!--
+  CCT-1567: banner role and modal behaviour follow the template.
+  Overlay template (data-mode) on the Premium cbid (Domain Group #1). Expected: the banner opens in a native
+  modal <dialog id="CybotCookiebotDialogModal">; the page behind it cannot be reached. In browsers without
+  showModal() the banner gets role="dialog" + aria-modal="true" instead.
+  Kept lean on purpose (no other panels): it is read with VoiceOver and opened in old browsers.
+-->
+
+<script id="Cookiebot" src="https://dev-consent-cookiebot-com.cookiebot.dev/uc.js" data-cbid="b6cccea1-1f09-49ef-a409-1b42962cec18" data-mode="overlay-v2_white" type="text/javascript"></script>
+
+<link rel="stylesheet" href="style.css?v=20261014a">
+</head>
+<body>
+
+<header>
+  <h1>Modal semantics: overlay</h1>
+  <p class="account">Template: <strong>overlay-v2</strong> · Domain Group #1 (Premium)</p>
+</header>
+
+<nav aria-label="Modal semantics pages">
+  <a href="modal-overlay.html" aria-current="page">Overlay</a>
+  <a href="modal-bottom.html">Bottom bar</a>
+  <a href="modal-compact.html">Compact</a>
+  <a href="index.html">Home</a>
+</nav>
+
+<main>
+  <h2>Site content</h2>
+  <p>This paragraph belongs to the site. A screen reader must not reach it while a modal banner is open.</p>
+  <p>
+    <a id="site-link" href="#site-content-end">Site link</a>
+    <button id="site-button" type="button">Site button</button>
+  </p>
+  <p id="site-content-end">End of the site content.</p>
+
+  <h2>Consent tools</h2>
+  <p>
+    <button id="renew-button" type="button">Change consent</button>
+    <button id="clear-button" type="button">Clear consent and reload</button>
+  </p>
+
+  <h2>Banner status</h2>
+  <p><button id="refresh-button" type="button">Refresh status</button></p>
+  <table class="card">
+    <tbody id="modal-status"></tbody>
+  </table>
+</main>
+
+<script src="modal-panel.js?v=20261204a"></script>
+</body>
+</html>

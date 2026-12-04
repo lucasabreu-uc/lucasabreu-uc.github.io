@@ -9,6 +9,7 @@ Static test site (GitHub Pages) for manual banner testing.
 | `csp-strict.html` | Strict nonce-only CSP (EUD-6150/6151/6152/6244) |
 | `csp-none.html` | Control page without CSP (EUD-6153) |
 | `csp-empty-style.html` / `csp-empty-style-preprod.html` | Strict CSP + Premium cbid whose banner texts must be seeded with `<br style="">` . Dev has the fix, preprod is the control (errors expected until release) |
+| `modal-overlay.html` / `modal-bottom.html` / `modal-compact.html` | CCT-1567 modal semantics: overlay (native modal `<dialog>`), bottom bar and compact (`role="region"`). Lean pages for VoiceOver and old browsers (BrowserStack), with a status panel (`modal-panel.js`, ES5) |
 
 | File | Purpose |
 |---|---|
@@ -25,6 +26,7 @@ Static test site (GitHub Pages) for manual banner testing.
 | `glossary.js` | Glossary list + automatic tooltips on technical terms (edit the `GLOSSARY` array to add or fix a term) |
 | `csp-checker.js` | CSP violation list + nonce audit |
 | `empty-style-panel.js` | Empty `style=""` attributes in the raw banner texts vs the rendered banner + style-src violations (CCT-684) |
+| `modal-panel.js` | CCT-1567: banner role / aria-modal / modal `<dialog>`, focused element, site click counter, Change consent, Clear consent (plain ES5) |
 
 Notes
 - After changing a `.js` file, bump the `?v=` on its `<script>` tags in the pages, otherwise browsers keep the cached copy (GitHub Pages caches for 10 min).
