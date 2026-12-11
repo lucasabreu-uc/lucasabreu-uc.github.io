@@ -10,6 +10,7 @@ Static test site (GitHub Pages) for manual banner testing.
 | `csp-none.html` | Control page without CSP (EUD-6153) |
 | `csp-empty-style.html` / `csp-empty-style-preprod.html` | Strict CSP + Premium cbid whose banner texts must be seeded with `<br style="">` . Dev has the fix, preprod is the control (errors expected until release) |
 | `modal-overlay.html` / `modal-bottom.html` / `modal-compact.html` | CCT-1567 modal semantics: overlay (native modal `<dialog>`), bottom bar and compact (`role="region"`). Lean pages for VoiceOver and old browsers (BrowserStack), with a status panel (`modal-panel.js`, ES5) |
+| `gpc-donotsell.html` / `gpc-optinout.html` / `gpc-consentmode.html` | CCT-2617: GPC over a stored opt-in. Do Not Sell, Accept/Decline and Inline multilevel banners, with a status panel (`gpc-panel.js`, ES5) that shows consent, the stored cookie, logconsent requests and the Consent Mode pushes in the dataLayer (no GTM container) |
 
 | File | Purpose |
 |---|---|
